@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 
 interface IImage {
-  filename: string;
+  fileName: string;
   originalName: string;
 }
 
@@ -15,8 +15,14 @@ interface IProduct {
 
 const imageSchema = new mongoose.Schema<IImage>(
   {
-    filename: String,
-    originalName: String,
+    fileName: {
+      type: String,
+      required: [true, 'Поле "fileName" должно быть заполнено'],
+    },
+    originalName: {
+      type: String,
+      required: [true, 'Поле "originalName" должно быть заполнено'],
+    },
   },
   { _id: false },
 );

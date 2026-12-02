@@ -1,10 +1,10 @@
 import { celebrate, Joi } from 'celebrate';
 
 const imageSchema = Joi.object({
-  filename: Joi.string().required().messages({
-    'string.base': 'Поле "filename" должно быть строкой',
-    'string.empty': 'Поле "filename" не может быть пустым',
-    'any.required': 'Поле "filename" обязательно',
+  fileName: Joi.string().required().messages({
+    'string.base': 'Поле "fileName" должно быть строкой',
+    'string.empty': 'Поле "fileName" не может быть пустым',
+    'any.required': 'Поле "fileName" обязательно',
   }),
   originalName: Joi.string().required().messages({
     'string.base': 'Поле "originalName" должно быть строкой',
