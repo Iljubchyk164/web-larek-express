@@ -91,7 +91,7 @@ export const updateProduct = async (req: Request, res: Response, next: NextFunct
 
     return res.status(200).send(updatedProduct);
   } catch (error) {
-    return next(next(new InternalServerError()));
+    return next(new InternalServerError());
   }
 };
 

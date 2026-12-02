@@ -1,3 +1,4 @@
+import dotenv from 'dotenv';
 import express from 'express';
 import mongoose from 'mongoose';
 import cors from 'cors';
@@ -11,6 +12,8 @@ import errorHandler from './middlewares/errorHandler';
 import { errorLogger, requestLogger } from './middlewares/logger';
 import notFoundRoute from './middlewares/notFoundRoute';
 import cron from './controllers/cron';
+
+dotenv.config();
 
 const PORT = process.env.PORT || 3000;
 const DB_ADDRESS = process.env.DB_ADDRESS || 'mongodb://127.0.0.1:27017/weblarek';

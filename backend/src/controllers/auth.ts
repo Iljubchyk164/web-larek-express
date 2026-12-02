@@ -77,10 +77,7 @@ export const register = async (req: Request, res: Response, next: NextFunction) 
 
     return await tokens(user, res);
   } catch (error) {
-    if (error instanceof Error) {
-      return next(new UnauthorizedError(error.message));
-    }
-    return next(new UnauthorizedError());
+    return next(error);
   }
 };
 
